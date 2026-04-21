@@ -39,6 +39,7 @@ function calculateCropRect(imageWidth: number, imageHeight: number, aspectRatioW
 
 const IMAGE_TYPE = 'image/jpeg';
 
+// FIXME: The `cropImageToAspectRatio` function is only called for images with a specific type ('image/jpeg'). PDF files are not handled, leading to the cropping functionality not being triggered for PDF receipts. #88432
 function cropImageToAspectRatio(
     /** Source image */
     image: ImageObject,
