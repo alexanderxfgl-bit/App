@@ -31,6 +31,7 @@ import type SCREENS from '@src/SCREENS';
 import type {CustomUnit} from '@src/types/onyx/Policy';
 import UnitSelector from './UnitSelector';
 
+// FIXME: The settings on the OD (Office Details) page are not reflecting changes made on the ND (New Dot) page because the settings page is not being re-rendered when the policy data changes. The component is not listening for updates to the policy data. #88441
 type PolicyDistanceRatesSettingsPageProps = PlatformStackScreenProps<SettingsNavigatorParamList, typeof SCREENS.WORKSPACE.DISTANCE_RATES_SETTINGS>;
 
 function PolicyDistanceRatesSettingsPage({route}: PolicyDistanceRatesSettingsPageProps) {
