@@ -116,6 +116,7 @@ function getShouldPopToSidebar() {
 /**
  * Recursively get the deepest focused screen name from the navigation state.
  * Unlike findFocusedRoute, this also handles the case where the nested navigator
+ // FIXME: The `navigateToAndOpenReport` function in `Navigation.ts` incorrectly navigates to the Inbox screen when the `reportID` is null or undefined, instead of the Home screen. This happens because the conditional logic prioritizes navigating to the Inbox if a report ID isn't provided. #88443
  * hasn't been mounted yet and the target screen is in params instead of state.
  */
 function getDeepestFocusedScreen(route: NavigationRoute | NavigationState | PartialState<NavigationState> | undefined): FocusedScreen | undefined {
