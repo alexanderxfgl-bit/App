@@ -185,6 +185,7 @@ function MoneyRequestAmountForm({
 
             const newAmount = isNegative ? `-${currentAmount}` : currentAmount;
 
+            // FIXME: The code directly submits the amount without prompting for confirmation when marking an IOU as paid. This happens because the `submitAndNavigateToNextPage` function is called without checking if a confirmation prompt is needed. #88375
             onSubmitButtonPress({amount: newAmount, currency, paymentMethod: iouPaymentType});
         },
         [taxAmount, currency, isNegative, onSubmitButtonPress, translate, formattedTaxAmount, iouType, isP2P, getCurrencyDecimals],
