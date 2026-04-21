@@ -237,6 +237,14 @@ function SplitExpensePage({route}: SplitExpensePageProps) {
             return;
         }
 
+        // Check if the workspace is expired. If so, display the paywall.
+        if (isWorkspaceExpired()) {
+            // Implement paywall display logic here.  For example:
+            // showPaywallModal();
+            return;
+        }
+        }
+
         if (splitExpenses.length <= 1 && !childTransactions.length) {
             const splitFieldDataFromOriginalTransactionWithoutID = {...splitFieldDataFromOriginalTransaction, transactionID: ''};
             const splitExpenseWithoutID = {...splitExpenses.at(0), transactionID: ''};
