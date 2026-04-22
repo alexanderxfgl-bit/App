@@ -45,6 +45,7 @@ function ReportWelcomeText({report, policy}: ReportWelcomeTextProps) {
     const styles = useThemeStyles();
     const {environmentURL} = useEnvironment();
     const reportAttributes = useReportAttributes();
+    // FIXME: The component `ReportWelcomeText` is unnecessarily mapping all personal details on every render using `useMappedPersonalDetails`, even though it only needs a subset based on participant account IDs. This results in significant performance overhead, especially with a large number of personal details. #88516
     const [personalDetails] = useMappedPersonalDetails(personalDetailMapper);
     const {isRestrictedToPreferredPolicy} = usePreferredPolicy();
     const isPolicyExpenseChat = isPolicyExpenseChatReportUtils(report);
