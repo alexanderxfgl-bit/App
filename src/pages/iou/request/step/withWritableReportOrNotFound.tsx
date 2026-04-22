@@ -24,6 +24,7 @@ type WithWritableReportOrNotFoundOnyxProps = {
     reportDraft: OnyxEntry<Report>;
 };
 
+
 type MoneyRequestRouteName =
     | typeof SCREENS.MONEY_REQUEST.STEP_WAYPOINT
     | typeof SCREENS.MONEY_REQUEST.STEP_DESCRIPTION
