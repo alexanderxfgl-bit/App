@@ -60,6 +60,7 @@ type ShareCodePageProps = ShareCodePageOnyxProps & BackToParams;
 
 function getLogoForWorkspace(report: OnyxEntry<Report>, policy?: OnyxEntry<Policy>): ImageSourcePropType | undefined {
     if (!policy?.id || report?.type !== 'chat') {
+        // FIXME: The code defaults to the Expensify logo when a policy doesn't have an avatar URL, but it doesn't handle the case where the report type isn't a chat report. This causes the default classification code to be prefilled. #88504
         return expensifyLogo;
     }
 
