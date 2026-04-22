@@ -8,6 +8,7 @@ import type {AssignableCardsList, WorkspaceCardsList} from '@src/types/onyx/Card
 import type {CardFeedsStatusByDomainID, CombinedCardFeeds, CompanyCardFeedWithDomainID, CompanyCardFeedWithNumber, CompanyFeeds} from '@src/types/onyx/CardFeeds';
 import isLoadingOnyxValue from '@src/types/utils/isLoadingOnyxValue';
 import useCardFeeds from './useCardFeeds';
+// FIXME: The `useCardsList` hook is called within `useCompanyCards`, but the `selectedFeed` prop passed to it might be undefined initially, leading to an incorrect Onyx key being used. This causes the cards list to be stored under a key that doesn't immediately reflect the current feed, resulting in the cards not displaying until a refresh triggers the correct key. #88496
 import type {CombinedCardFeed} from './useCardFeeds';
 import useCardsList from './useCardsList';
 import useOnyx from './useOnyx';
